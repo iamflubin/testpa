@@ -1,0 +1,31 @@
+.buttons {
+  display: flex;
+  margin: 2rem 0 0 0;
+  width: 100%;
+  gap: 1rem;
+}
+
+.buttons__button {
+  padding: 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+.buttons__button_previous {
+  background-color: #e0e0e0;
+}
+
+.buttons__button_previous:hover {
+  background-color: #c0c0c0;
+}
+
+.buttons__button_next {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.buttons__button_next:hover {
+  background-color: #0056b3;
+}

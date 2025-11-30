@@ -1,0 +1,16 @@
+.recapitulatif {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recupitulatif__section {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.recapitulatif__section-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}

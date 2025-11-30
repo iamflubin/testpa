@@ -1,0 +1,24 @@
+<form class="recapitulatif" (submit)="valider()">
+  @if (finalPayload().salaireBrut) {
+    <div class="recapitulatif__section">
+      <div class="recapitulatif__section-header">
+        <h3>Salaire Brut</h3>
+        <button class="button" (click)="goToForm('salaire')">Edit</button>
+      </div>
+      <p>{{ finalPayload().salaireBrut }} €</p>
+    </div>
+  }
+  @if (finalPayload().adresse) {
+    <div class="recapitulatif__section">
+      <div class="recapitulatif__section-header">
+        <h3>Logement</h3>
+        <button class="button" (click)="goToForm('logement')">Edit</button>
+      </div>
+      <p>{{ finalPayload().adresse }}</p>
+      @if (finalPayload().dateEntree) {
+        <p>Date d'entrée : {{ finalPayload().dateEntree | date }}</p>
+      }
+    </div>
+  }
+  <app-buttons-bar (previous)="previous()" nextButtonLabel="Valider" />
+</form>

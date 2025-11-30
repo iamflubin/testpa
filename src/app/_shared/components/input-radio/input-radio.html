@@ -1,0 +1,11 @@
+<div class="radio-group" [formGroup]="form()">
+  <label class="radio-group__label">
+    <input type="radio" [formControlName]="controlName()" [value]="true" />
+    Oui
+  </label>
+
+  <label class="radio-group__label">
+    <input type="radio" [formControlName]="controlName()" [value]="false" />
+    Non
+  </label>
+</div>

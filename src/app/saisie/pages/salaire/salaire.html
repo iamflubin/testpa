@@ -1,0 +1,11 @@
+<form [formGroup]="form" (ngSubmit)="next()" class="form">
+  <div class="form__control">
+    <label class="form__label">Votre salaire brut : </label>
+    <input class="form__input" type="number" formControlName="salaireBrut" />
+    @if (form.get('salaireBrut')?.hasError('required') && form.get('salaireBrut')?.touched) {
+      <div class="form__error-message">Veuillez entrer un salaire valide.</div>
+    }
+  </div>
+
+  <app-buttons-bar [hasPrevious]="false" />
+</form>

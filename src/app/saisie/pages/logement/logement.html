@@ -1,0 +1,21 @@
+<form [formGroup]="form" (ngSubmit)="next()" class="form">
+  <div class="form__control">
+    <label class="form__label">Adresse du logement : </label>
+    <input class="form__input" type="text" formControlName="adresse" />
+    @if (adresse.hasError('required') && adresse.touched) {
+      <div class="form__error-message">Veuillez entrer une adresse valide.</div>
+    }
+  </div>
+
+  @if (affichageDateEntree()) {
+    <div class="form__control">
+      <label class="form__label">Date d'entrée dans le logement : </label>
+      <input class="form__input" type="date" formControlName="dateEntree" />
+      @if (form.get('dateEntree')?.hasError('required') && form.get('dateEntree')?.touched) {
+        <div class="form__error-message">Veuillez entrer une date valide.</div>
+      }
+    </div>
+  }
+
+  <app-buttons-bar (previous)="previous()" />
+</form>

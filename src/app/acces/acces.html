@@ -1,0 +1,25 @@
+<form [formGroup]="form" (ngSubmit)="next()" class="form">
+  <div class="form__control">
+    <label class="form__label">Vous habitez en France ?</label>
+
+    <app-input-radio [form]="form" controlName="residenceFrance" />
+
+    @if (f.residenceFrance.hasError('required') && f.residenceFrance.touched) {
+      <p class="form__error-message">Champ obligatoire</p>
+    }
+  </div>
+
+  @if (affichageSalarie()) {
+    <div class="form__control">
+      <label class="form__label">Vous travaillez ?</label>
+
+      <app-input-radio [form]="form" controlName="estSalarie" />
+
+      @if (f.estSalarie.hasError('required') && f.estSalarie.touched) {
+        <p class="form__error-message">Champ obligatoire</p>
+      }
+    </div>
+  }
+
+  <app-buttons-bar [hasPrevious]="false" />
+</form>
